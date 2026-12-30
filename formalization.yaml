@@ -1,0 +1,71 @@
+version: v0.4
+project:
+  name: 'Erdős Problem 942: Natural Density of Intervals with l Powerful Numbers'
+  description: A self-contained Lean 4 formalization proving that for every natural
+    number l, the natural density δ_l of integers n such that [n^2, (n+1)^2) contains
+    exactly l powerful numbers exists and satisfies ∑' l, δ_l = 1, matching Erdos942.erdos_942.variants.density
+    in google-deepmind/formal-conjectures.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N37
+sources:
+- title: Problems and results on consecutive integers
+  authors:
+  - Paul Erdős
+  location: Publicationes Mathematicae Debrecen, Vol. 23 (1976), pp. 271–282 (MR 56:11931); see also Proceedings of the Fifth Manitoba Conference on Numerical Mathematics (1975), Congress. Numer. XVI (1976), pp. 25–44
+  type: paper
+  relationship: formalizes
+  note: Poses Erdős Problem 942 on the count h(n) of powerful integers in [n^2, (n+1)^2) and notes that the natural density δ_l of {n | h(n) = l} exists for every l with ∑_l δ_l = 1.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/942.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/afa871bc41c37d66121cea679f4e2c3553ac5e7a/FormalConjectures/ErdosProblems/942.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): Erdos942.erdos_942.variants.density.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/afa871bc41c37d66121cea679f4e2c3553ac5e7a/FormalConjectures/ErdosProblems/942.lean
+  relationship: adapts
+  note: Adapted Erdos942.erdos_942.variants.density from upstream commit afa871bc41c37d66121cea679f4e2c3553ac5e7a.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos942.erdos_942.variants.density
+    from google-deepmind/formal-conjectures (0 sorry in Solution.lean; Challenge.lean
+    intentionally retains the sorry placeholder for comparator statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao directed the project, established the research selection criteria,
+    coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon
+    generated and refined the Lean formalization and assisted with verification under
+    human direction.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: Erdos942
+  statements:
+  - name: erdos_942.variants.density
+    status: exact
+    note: Exact match verified against FormalConjectures/ErdosProblems/942.lean at
+      commit afa871bc41c37d66121cea679f4e2c3553ac5e7a.
